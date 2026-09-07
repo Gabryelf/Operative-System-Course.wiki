@@ -4,6 +4,7 @@
 ---
 
 # Linux (WSL Ubuntu) 
+[установка](https://github.com/Gabryelf/Operative-System-Course/wiki/WSL-Install)
 
 ---
 
