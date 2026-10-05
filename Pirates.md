@@ -31,3 +31,17 @@ CREATE TABLE games (
     FOREIGN KEY (player_id) REFERENCES players(id)
 );
 ```
+
+## Установки в wsl
+```bash
+sudo apt update
+sudo mysql
+sudo apt install mysql-server python3-tk -y
+pip install mysql-connector-python
+sudo service mysql start
+```
+
+### Тестирование tkinter
+```bash
+python3 -c "import tkinter; tkinter._test()"
+```
