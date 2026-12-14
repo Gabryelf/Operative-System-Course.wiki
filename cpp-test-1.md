@@ -1,9 +1,9 @@
 ```cpp
 // =============================================================
-//  logan — анализатор логов веб-сервера (базовая, кривая версия)
+//  logan — анализатор логов веб-сервера
 //  Сборка: g++ -std=c++17 -O0 logan.cpp -o logan
 //  Правило: ускоряем секции, но контрольные суммы должны
-//           совпасть с базовыми. Иначе — «улучшение» сломало всё.
+//           совпасть с базовыми. Иначе — капец
 // =============================================================
 
 #include <iostream>
@@ -25,7 +25,7 @@ unsigned long long hash_str(const std::string& s, unsigned long long h) {
     return h;
 }
 
-// ---------- генерация тестового лога (детерминированная) ----------
+// ---------- генерация тестового лога ----------
 void generate_log_if_missing() {
     std::ifstream f(LOG);
     if (f.good()) return;
@@ -47,7 +47,7 @@ void generate_log_if_missing() {
     }
 }
 
-// ---------- СЕКЦИЯ 1. Загрузка лога в память ----------
+// ---------- Загрузка лога в память ----------
 unsigned long long section_load() {
     std::ifstream in(LOG);
     std::vector<std::string> lines;
@@ -64,7 +64,7 @@ unsigned long long section_levels() {
     std::map<std::string, int> counts;
     std::string line;
     while (std::getline(in, line)) {
-        std::istringstream iss(line);          // поток на каждую строку — дорого
+        std::istringstream iss(line);       
         std::string date, time, level;
         iss >> date >> time >> level;
         counts[level]++;
@@ -74,7 +74,7 @@ unsigned long long section_levels() {
     return h;
 }
 
-// ---------- СЕКЦИЯ 3. Извлечение сообщений об ошибках ----------
+// ---------- Извлечение сообщений об ошибках ----------
 unsigned long long section_errors() {
     std::ifstream in(LOG);
     std::map<std::string, int> msgs;
@@ -93,10 +93,10 @@ unsigned long long section_errors() {
     return h;
 }
 
-// ---------- СЕКЦИЯ 4. Статистика по часам ----------
+// ---------- Статистика по часам ----------
 unsigned long long section_hours() {
     std::ifstream in(LOG);
-    std::map<std::string, int> hours;          // строковый ключ для числа!
+    std::map<std::string, int> hours;         
     std::string line;
     while (std::getline(in, line)) {
         std::string hour = line.substr(11, 2);
@@ -107,7 +107,7 @@ unsigned long long section_hours() {
     return h;
 }
 
-// ---------- СЕКЦИЯ 5. Кто что делал (пользователь × действие) ----------
+// ---------- Кто что делал ----------
 unsigned long long section_users() {
     std::ifstream in(LOG);
     std::map<std::string, std::map<std::string, int>> table;
@@ -128,7 +128,7 @@ unsigned long long section_users() {
     return h;
 }
 
-// ---------- СЕКЦИЯ 6. Сборка текстового отчёта ----------
+// ---------- Сборка текстового отчёта ----------
 unsigned long long section_report() {
     std::ifstream in(LOG);
     std::string report;
