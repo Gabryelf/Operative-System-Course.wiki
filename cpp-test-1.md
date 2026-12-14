@@ -138,7 +138,7 @@ unsigned long long section_report() {
     while (std::getline(in, line)) {
         if (line.find("ERROR") != std::string::npos) {
             errorCount++;
-            report = report + "  [ошибка] " + line + "\n";  // полная копия строки!
+            report = report + "  [ошибка] " + line + "\n";
         } else {
             report = report + line + "\n";
         }
